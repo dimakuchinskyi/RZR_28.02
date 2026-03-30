@@ -1,0 +1,31 @@
+﻿@page
+@model WebApplication2.Pages.Order.IndexModel
+@{
+    ViewData["Title"] = "Orders";
+}
+<h1>Orders</h1>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Customer</th>
+            <th>Total</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var o in Model.Orders)
+{
+    <tr>
+        <td>@o.Id</td>
+        <td>@o.CustomerName</td>
+        <td>@o.TotalAmount</td>
+        <td>
+            <a asp-page="/Order/Details" asp-route-id="@o.Id">Details (route only)</a>
+            |
+            <a asp-page="/Order/Details" asp-route-id="@o.Id" asp-route-status="new">Details (route + ?status=new)</a>
+        </td>
+    </tr>
+}
+    </tbody>
+</table>

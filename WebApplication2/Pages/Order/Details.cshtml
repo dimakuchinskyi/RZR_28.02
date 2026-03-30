@@ -1,0 +1,24 @@
+﻿@page "{id:int}"
+@model WebApplication2.Pages.Order.DetailsModel
+@{
+    ViewData["Title"] = "Order Details";
+}
+<h1>Order Details</h1>
+<p>Id (from route): @Model.Id</p>
+<p>Status (from query or null): @(Model.Status ?? "(null)")</p>
+
+<hr />
+<h2>Leave a comment</h2>
+<form method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <div class="form-group">
+        <label for="commentText">Comment</label>
+        <input type="text" id="commentText" name="commentText" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Add Comment</button>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <div class="alert alert-success mt-3">@Model.Message</div>
+}
